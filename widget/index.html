@@ -16,7 +16,7 @@ a{color:inherit}small{font-size:14px}
 </style></head><body><main>
 <h1>Piksel Hava'yı ana ekranına koy</h1>
 <p>iPhone için deneme sürümü. Kurulumu yaklaşık 3 dakika sürer ve ücretsizdir.</p>
-<img src="onizleme.png" width="768" height="360" alt="Orta boy widget: solda Kadıköy manzarası, sağda kedinin uyarısı ve sonraki saatler">
+<img src="onizleme.png?v=2" width="768" height="360" alt="Orta boy widget: solda Kadıköy manzarası, sağda kedinin uyarısı, sonraki saatler, yarının havası ve yürüyen turuncu kedi">
 <ol>
 <li><h2>1. Scriptable'ı indir</h2><p><a href="https://apps.apple.com/app/id1405459188">App Store'da Scriptable</a>. Ücretsiz bir uygulama, widget'ı o çalıştırıyor.</p></li>
 <li><h2>2. Kodu kopyala</h2><button id="kopya" disabled>Kod yükleniyor…</button><p id="durum" role="status"></p><textarea id="kod" readonly hidden aria-label="Widget kodu"></textarea></li>
@@ -25,7 +25,7 @@ a{color:inherit}small{font-size:14px}
 <li><h2>5. Widget'ı ekle</h2><p>Ana ekranda boş bir yere basılı tut, <b>Düzenle</b> ve <b>Araç Takımı Ekle</b>'ye dokun, Scriptable'ı bul, boyutu seçip ekle. Sonra widget'a basılı tut, <b>Araç Takımını Düzenle</b>'ye dokun ve <b>Script</b> alanında Piksel Hava'yı seç.</p></li>
 </ol>
 <p><b>İki ayrı yer için:</b> Scriptable'da her ikisini de ekle, sonra her widget'ın <b>Parameter</b> alanına ilçenin adını yaz.</p>
-<p><small>Widget durağan bir resimdir. Ne zaman yenileneceğine iPhone karar verir, bu yüzden hava biraz geriden gelebilir. Görseldeki değerler örnektir. Hava verisi: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).</small></p>
+<p><small>Orta boyda kedi gün içinde poz değiştirir: yürür, yalanır, uyur, yağmurda şemsiye açar. Widget durağan bir resimdir, kedi canlı hareket etmez. Ne zaman yenileneceğine iPhone karar verir, bu yüzden hava biraz geriden gelebilir. Görseldeki değerler örnektir. Hava verisi: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).</small></p>
 <p><a href="../">Piksel Hava'ya dön</a></p>
 </main><script>
 const b=document.getElementById('kopya'),k=document.getElementById('kod'),d=document.getElementById('durum');
