@@ -1,10 +1,10 @@
 # Piksel Hava
 
-Türkiye'nin 81 ili için piksel-art hava durumu. Ücretsiz, reklamsız, hesapsız.
+Türkiye'nin 81 ili ve 973 ilçesi için piksel-art hava durumu. Ücretsiz, reklamsız, hesapsız.
 
 **Uygulama:** https://cemilhansa.github.io/piksel-hava/
 
-İstanbul, İzmir, Ankara, Antalya, Trabzon, Gaziantep ve Van'ın kendi manzarası var. Diğer iller şimdilik bölgesinin manzarasını gösterir.
+İstanbul, İzmir, Ankara, Antalya, Trabzon, Gaziantep ve Van'ın kendi manzarası var. Diğer her il ve ilçeye, adından türetilen ve hep aynı kalan kendine özgü bir manzara çizilir. Neyin çizileceğini bölge, rakım ve denize uzaklık belirler: sahil, göl, bozkır, yayla ya da köy.
 
 ## Telefona kurma
 
@@ -18,13 +18,14 @@ Türkiye'nin 81 ili için piksel-art hava durumu. Ücretsiz, reklamsız, hesaps�
 |---|---|
 | `index.html`, `style.css` | Sayfa ve görünüm |
 | `app.js` | Manzaralar, dithering, hava verisi, arayüz |
-| `cities.js` | 81 ilin konumu ve hangi manzarayı kullandığı |
+| `cities.js` | 81 ilin konumu, bölgesi ve kendi çizimi olan şehirler |
+| `ilceler.js` | İlçelerin konumu, rakımı ve denize uzaklığı |
 | `sw.js` | İnternetsiz açılış |
 | `tanitim/` | Reels çekmek için "Reels modu" olan tanıtım sayfası |
 
 ## Güncelleme
 
-1. Değişikliği yap. Yeni şehir manzarası için `app.js` içindeki `SCENES`'e çizimi, `cities.js`'e adını ekle.
+1. Değişikliği yap. Yeni şehir manzarası için `app.js` içindeki `SCENES`'e çizimi, `cities.js`'te ilin üçüncü değerine o çizimin adını, `FEATURED` listesine ilin adını ekle.
 2. **`sw.js` içindeki `SURUM` numarasını artır.** Artırılmazsa telefonlarda eski sürüm kalır.
 3. `main` dalına gönder.
 
@@ -32,4 +33,4 @@ Bilgisayarda denemek için bu klasörde `python3 -m http.server 8000` çalışt�
 
 ## Veri ve haklar
 
-Hava verisi [Open-Meteo](https://open-meteo.com/) (CC BY 4.0); ücretsiz kullanım ticari olmayan projeler içindir. Yazı tipi Instrument Sans, SIL Open Font License (`fonts/LICENSE.txt`). Kod ve çizimler için lisans verilmemiştir, tüm hakları saklıdır. Konum yalnızca cihazda, en yakın ili bulmak için kullanılır.
+Hava verisi [Open-Meteo](https://open-meteo.com/) (CC BY 4.0); ücretsiz kullanım ticari olmayan projeler içindir. İlçe konumları [GeoNames](https://www.geonames.org/) (CC BY 4.0) ve © [OpenStreetMap](https://www.openstreetmap.org/copyright) katkıcılarından; `ilceler.js` ODbL 1.0 ile paylaşılır. Yazı tipi Instrument Sans, SIL Open Font License (`fonts/LICENSE.txt`). Diğer kod ve çizimler için lisans verilmemiştir, tüm hakları saklıdır. Konum yalnızca cihazda, en yakın yeri bulmak için kullanılır.
