@@ -434,16 +434,17 @@ const inApp=/Instagram|FBAN|FBAV|TikTok|musical_ly|BytedanceWebview/i.test(navig
 if(!standalone&&!store.get('ipucu')){if(inApp){$('howto').textContent='Ana ekranına eklemek için önce tarayıcıda aç: köşedeki ••• menüsünden “Tarayıcıda aç”ı seç.';$('add').hidden=true;hint(true)}else if(ios){$('howto').textContent='Uygulama gibi kullan: Safari\'de Paylaş düğmesine, sonra “Ana Ekrana Ekle”ye dokun.';$('add').hidden=true;hint(true)}
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;$('howto').textContent='Piksel Hava\'yı ana ekranına ekle.';$('add').hidden=false;hint(true)})}
 $('add').onclick=async()=>{if(!prompt)return;prompt.prompt();await prompt.userChoice;hint(false)};$('later').onclick=()=>{store.set('ipucu',1);hint(false)};
-setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{tick();if(!document.hidden&&Date.now()-stamp>9e5)load(city)});
-addEventListener('online',()=>load(city,ready));addEventListener('resize',size);
+const widget=new URLSearchParams(location.search).has('widget');
+if(!widget){setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{tick();if(!document.hidden&&Date.now()-stamp>9e5)load(city)});
+addEventListener('online',()=>load(city,ready));addEventListener('resize',size)}
 let last=0;function loop(ms){requestAnimationFrame(loop);if(ms-last<40)return;const dt=Math.min(.1,(ms-last)/1000);last=ms;
   cityT=Math.min(1,cityT+dt*1.6);ease(1-Math.exp(-dt*5));slots.forEach(o=>o.p=Math.min(1,o.p+dt*2.4));if(bgT<1){bgT=Math.min(1,bgT+dt*1.4);paintBg()}frame(ms/1000)}
-if(new URLSearchParams(location.search).has('widget')){
+if(widget){
   // widget/ için: arayüzü başlatmadan yer arar ve manzarayı yazısız, 3 kat büyük PNG olarak verir
   const buyuk=document.createElement('canvas');buyuk.width=buyuk.height=W*3;const bx=buyuk.getContext('2d');bx.imageSmoothingEnabled=false;
   window.pikselAra=q=>bul(fold(q.replace(/[,/]/g,' ').replace(/\s+/g,' ').trim())).slice(0,8).map(([a])=>{const P=placeOf(a[0]);return{id:a[0],ad:P.name,il:P.il,lat:P.lat,lon:P.lon}});
   window.pikselYer=id=>{const P=placeOf(id);P.own?build(P.reg):build(id,makeScene(id,P.reg,P.elev,P.sea));ready=false;cityT=1;return{en:DW,boy:DH,rakam:Object.fromEntries([...'0123456789-'].map(k=>{const g=GL[k],o=[];for(let y=0;y<DH;y++)for(let x=0;x<DW;x++)if(g[y*DW+x]>=0){let n=1;while(x+n<DW&&g[y*DW+x+n]>=0)n++;o.push([x,y,n]);x+=n}return[k,o]}))}};
-  window.pikselKare=(h,c)=>{days=[{temp:Array(24).fill(0),cond:Array(24).fill(c),rise:7,set:19}];day=0;select(h,true);frame(3);bx.drawImage($('scene'),0,0,W*3,W*3);return{png:buyuk.toDataURL('image/png').split(',')[1],renk:pal.c.map(a=>'#'+[...a].map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''))}};
+  window.pikselKare=(h,c)=>{ready=false;days=[{temp:Array(24).fill(0),cond:Array(24).fill(c),rise:7,set:19}];day=0;select(h,true);frame(3);bx.drawImage($('scene'),0,0,W*3,W*3);return{png:buyuk.toDataURL('image/png').split(',')[1],renk:pal.c.map(a=>'#'+[...a].map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''))}};
 }else{
 const saved=store.get('sehir');setCity(typeof saved=='string'&&placeOf(saved)?saved:'İstanbul',true);size();if(!still)requestAnimationFrame(loop);}
 if(navigator.serviceWorker&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
