@@ -31,6 +31,10 @@ Türkiye'nin 81 ili ve 973 ilçesi için piksel-art hava durumu. Ücretsiz, rekl
 
 Bilgisayarda denemek için bu klasörde `python3 -m http.server 8000` çalıştır, `http://localhost:8000` adresini aç.
 
+## İletişim
+
+Reklam, iş birliği ve kullanım izni için: [saydamcemilhan@gmail.com](mailto:saydamcemilhan@gmail.com)
+
 ## Veri ve haklar
 
 Hava verisi [Open-Meteo](https://open-meteo.com/) (CC BY 4.0); ücretsiz kullanım ticari olmayan projeler içindir. İlçe konumları [GeoNames](https://www.geonames.org/) (CC BY 4.0) ve © [OpenStreetMap](https://www.openstreetmap.org/copyright) katkıcılarından; `ilceler.js` ODbL 1.0 ile paylaşılır. Yazı tipi Instrument Sans, SIL Open Font License (`fonts/LICENSE.txt`). Diğer kod ve çizimler için lisans verilmemiştir, tüm hakları saklıdır. Konum yalnızca cihazda, en yakın yeri bulmak için kullanılır.
