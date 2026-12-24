@@ -4,7 +4,7 @@
 const SITE = 'https://cemilhansa.github.io/piksel-hava/', TZ = 'Europe/Istanbul';
 const fm = FileManager.local(), KOK = fm.joinPath(fm.documentsDirectory(), 'piksel-hava');
 const yol = (...p) => p.reduce((a, b) => fm.joinPath(a, b), KOK);
-const oku = p => { try { return JSON.parse(fm.readString(p)); } catch (e) { return null; } };
+const oku = p => { if (!fm.fileExists(p)) return null; try { return JSON.parse(fm.readString(p)); } catch (e) { return null; } };
 const yaz = (p, v) => fm.writeString(p, JSON.stringify(v));
 const klasor = id => 'yer-' + [...id].map(c => /[a-z0-9]/i.test(c) ? c : '_' + c.charCodeAt(0).toString(16)).join('');
 const duz = s => s.replace(/[İIı]/g, 'i').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
@@ -118,7 +118,7 @@ async function yerEkle() {
   const a = new Alert(); a.title = 'Piksel Hava'; a.message = 'İl veya ilçe adını yaz'; a.addTextField('Örnek: Kadıköy', ''); a.addAction('Ara'); a.addCancelAction('Vazgeç');
   if (await a.presentAlert() == -1) return null;
   const q = a.textFieldValue(0).trim(); if (!q) return null;
-  const wv = new WebView(); await wv.loadURL(SITE + '?widget=1');
+  const wv = new WebView(); await wv.loadURL(SITE + '?widget=1&t=' + Date.now());
   const js = async s => { const c = await wv.evaluateJavaScript(`JSON.stringify(${s})`); return JSON.parse(c); };
   const bulunan = await js(`pikselAra(${JSON.stringify(q)})`);
   if (!bulunan.length) { await uyar('Bulunamadı', `“${q}” adında bir il ya da ilçe yok.`); return null; }

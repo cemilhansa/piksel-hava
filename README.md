@@ -31,7 +31,7 @@ Türkiye'nin 81 ili ve 973 ilçesi için piksel-art hava durumu. Ücretsiz, rekl
 ## Güncelleme
 
 1. Değişikliği yap. Yeni şehir manzarası için `app.js` içindeki `SCENES`'e çizimi, `cities.js`'te ilin üçüncü değerine o çizimin adını, `FEATURED` listesine ilin adını ekle.
-2. **`sw.js` içindeki `SURUM` numarasını artır.** Artırılmazsa telefonlarda eski sürüm kalır.
+2. **`sw.js` içindeki `SURUM` numarasını ve `index.html` içindeki `?v=` numaralarını artır.** Artırılmazsa telefonlarda eski sürüm kalır.
 3. `main` dalına gönder.
 
 Bilgisayarda denemek için bu klasörde `python3 -m http.server 8000` çalıştır, `http://localhost:8000` adresini aç.
