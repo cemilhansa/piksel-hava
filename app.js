@@ -413,9 +413,10 @@ const fold=s=>s.toLocaleLowerCase('tr').replace(/[ıİ]/g,'i').normalize('NFD').
 const ALL=[];for(const il of Object.keys(CITIES).sort((a,b)=>a.localeCompare(b,'tr'))){ALL.push([il,fold(il),'']);for(const d of ILCE[il])ALL.push([il+'/'+d[0],fold(d[0]),il])}
 let openIl='';
 function item(id,label,small){const b=document.createElement('button');b.append(label);if(small){const e=document.createElement('small');e.textContent=small;b.append(e)}b.setAttribute('aria-pressed',id==city);b.onclick=()=>{$('picker').close();setCity(id)};return b}
+const bul=q=>ALL.filter(a=>a[1].includes(q)||a[2]&&fold(a[2]+' '+a[0].split('/')[1]).includes(q)).map(a=>[a,a[1]==q?0:a[1].startsWith(q)?1:a[1].includes(q)?2:3]).sort((a,b)=>a[1]-b[1]||!!a[0][2]-!!b[0][2]);
 function list(){const q=fold($('q').value.trim()),names=il=>[item(il,il+' merkez'),...ILCE[il].map(d=>item(il+'/'+d[0],d[0]))];
   $('home').hidden=!!q||!!openIl;$('ilbar').hidden=!!q||!openIl;$('all').hidden=!q&&!openIl;$('none').hidden=true;
-  if(q){const hit=ALL.filter(a=>a[1].includes(q)||a[2]&&fold(a[2]+' '+a[0].split('/')[1]).includes(q)).map(a=>[a,a[1]==q?0:a[1].startsWith(q)?1:a[1].includes(q)?2:3]).sort((a,b)=>a[1]-b[1]||!!a[0][2]-!!b[0][2]).slice(0,60);
+  if(q){const hit=bul(q).slice(0,60);
     $('all').replaceChildren(...hit.map(([a])=>item(a[0],a[0].split('/').pop(),a[2]||'il merkezi')));$('none').hidden=!!hit.length;return}
   if(openIl){$('ilname').textContent=openIl;$('all').replaceChildren(...names(openIl));return}
   const son=(store.get('son')||[]).filter(placeOf);$('sonbox').hidden=son.length<2;$('son').replaceChildren(...son.map(n=>item(n,n.split('/').pop(),n.split('/')[1]&&n.split('/')[0])));
@@ -437,6 +438,13 @@ setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{tick();
 addEventListener('online',()=>load(city,ready));addEventListener('resize',size);
 let last=0;function loop(ms){requestAnimationFrame(loop);if(ms-last<40)return;const dt=Math.min(.1,(ms-last)/1000);last=ms;
   cityT=Math.min(1,cityT+dt*1.6);ease(1-Math.exp(-dt*5));slots.forEach(o=>o.p=Math.min(1,o.p+dt*2.4));if(bgT<1){bgT=Math.min(1,bgT+dt*1.4);paintBg()}frame(ms/1000)}
-const saved=store.get('sehir');setCity(typeof saved=='string'&&placeOf(saved)?saved:'İstanbul',true);size();if(!still)requestAnimationFrame(loop);
+if(new URLSearchParams(location.search).has('widget')){
+  // widget/ için: arayüzü başlatmadan yer arar ve manzarayı yazısız, 3 kat büyük PNG olarak verir
+  const buyuk=document.createElement('canvas');buyuk.width=buyuk.height=W*3;const bx=buyuk.getContext('2d');bx.imageSmoothingEnabled=false;
+  window.pikselAra=q=>bul(fold(q.replace(/[,/]/g,' ').replace(/\s+/g,' ').trim())).slice(0,8).map(([a])=>{const P=placeOf(a[0]);return{id:a[0],ad:P.name,il:P.il,lat:P.lat,lon:P.lon}});
+  window.pikselYer=id=>{const P=placeOf(id);P.own?build(P.reg):build(id,makeScene(id,P.reg,P.elev,P.sea));ready=false;cityT=1;return{en:DW,boy:DH,rakam:Object.fromEntries([...'0123456789-'].map(k=>{const g=GL[k],o=[];for(let y=0;y<DH;y++)for(let x=0;x<DW;x++)if(g[y*DW+x]>=0){let n=1;while(x+n<DW&&g[y*DW+x+n]>=0)n++;o.push([x,y,n]);x+=n}return[k,o]}))}};
+  window.pikselKare=(h,c)=>{days=[{temp:Array(24).fill(0),cond:Array(24).fill(c),rise:7,set:19}];day=0;select(h,true);frame(3);bx.drawImage($('scene'),0,0,W*3,W*3);return{png:buyuk.toDataURL('image/png').split(',')[1],renk:pal.c.map(a=>'#'+[...a].map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''))}};
+}else{
+const saved=store.get('sehir');setCity(typeof saved=='string'&&placeOf(saved)?saved:'İstanbul',true);size();if(!still)requestAnimationFrame(loop);}
 if(navigator.serviceWorker&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
