@@ -270,13 +270,18 @@ let city='İstanbul',cityT=1,oldImg=null,ready=false,days=EMPTY,day=0,hour=12,pl
 const S={h:12,cloud:.12,rain:0,snow:0,fog:0,night:0,c:PAL.noon.c.map(a=>[...a])};
 const isNight=(d,h)=>h<d.rise-.7||h>d.set+.7;
 const palette=(d,h,c)=>isNight(d,h)?PAL.night:c=='snow'?PAL.snow:/rain|storm|drizzle/.test(c)?PAL.rain:/cloudy|fog/.test(c)?PAL.grey:h<d.rise+1.3?PAL.dawn:h>d.set-1.6?PAL.dusk:h<d.rise+4?PAL.morning:PAL.noon;
+// şu anki saatteyken dakikayı da gösterir ve zamanla birlikte ilerler; başka bir saat seçiliyken tahminin saatini yazar
+let live=false;
+function label(){const n=nowParts();live=ready&&!playing&&day==0&&hour==n.hour;const s=String(hour).padStart(2,'0')+':'+(live?n.min:'00');if($('hour').textContent!=(ready?s:''))$('hour').textContent=ready?s:'';return s}
+function tick(){if(!live||document.hidden)return;const n=nowParts();
+  if(n.date!=days[0].date||n.hour!=hour){const rec=store.get('veri:'+city);if(n.date!=days[0].date&&rec)show(rec);else select(n.hour);if(Date.now()-stamp>9e5)load(city)}else label()}
 function select(h,snap){
   hour=h;const d=days[day],c=d.cond[h],n=isNight(d,h),np=palette(d,h,c),t=Math.round(d.temp[h]);
   if(np!=pal){bgFrom=pal;pal=np;bgT=snap||still?1:0}
   const s=(t<0?'-':'')+Math.abs(t),str=ready?s.padStart(3,' '):'   ';
   slots.forEach((o,i)=>{if(o.cur!=str[i]){o.old=o.cur;o.cur=str[i];o.p=snap||still?1:0}});
-  const name=COND[c][n?1:0],hh=String(h).padStart(2,'0')+':00';
-  $('cond').textContent=ready?name:'';$('hour').textContent=ready?hh:'';$('range').value=h;
+  const name=COND[c][n?1:0],hh=label();
+  $('cond').textContent=ready?name:'';$('range').value=h;
   $('range').setAttribute('aria-valuetext',`${hh}, ${t} derece, ${name}`);
   const r=document.documentElement.style;r.setProperty('--cream',np[4]);r.setProperty('--light',np[3]);r.setProperty('--ink',n?np[4]:np[0]);r.setProperty('--bg',np[5]);$('theme').content=np[5];details();
   if(snap||still)ease(1);if(still){frame(0);paintBg()}
@@ -361,7 +366,7 @@ function size(){const dpr=devicePixelRatio||1,a=Math.min(innerWidth-20,Math.max(
 const store={get(k){try{return JSON.parse(localStorage.getItem('piksel-hava:'+k))}catch{return null}},set(k,v){try{localStorage.setItem('piksel-hava:'+k,JSON.stringify(v))}catch{}}};
 const wmo=(c,cl)=>c>=95?'storm':c>=85&&c<=86||c>=71&&c<=77?'snow':[61,63,65,66,67,80,81,82].includes(c)?(c==61||c==80?'drizzle':'rain'):c>=51?'drizzle':c>=45?'fog':c==3||cl>85?'cloudy':c==2?'partly':'clear';
 const clock=s=>+s.slice(11,13)+s.slice(14,16)/60;
-const nowParts=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23',timeZone:TZ}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{date:`${p.year}-${p.month}-${p.day}`,hour:+p.hour}};
+const nowParts=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{date:`${p.year}-${p.month}-${p.day}`,hour:+p.hour,min:p.minute}};
 function parse(j){const H=j.hourly,today=nowParts().date;return j.daily.time.map((d,i)=>{const cut=k=>H[k].slice(i*24,i*24+24),cl=cut('cloud_cover');return{date:d,name:d==today?'Bugün':new Date(d+'T12:00').toLocaleDateString('tr-TR',{weekday:'short'}),
   temp:cut('temperature_2m'),feel:cut('apparent_temperature'),hum:cut('relative_humidity_2m'),pop:cut('precipitation_probability'),wind:cut('wind_speed_10m'),cond:cut('weather_code').map((c,n)=>wmo(c,cl[n])),
   main:wmo(j.daily.weather_code[i],0),max:j.daily.temperature_2m_max[i],min:j.daily.temperature_2m_min[i],rise:clock(j.daily.sunrise[i]),set:clock(j.daily.sunset[i])}}).filter(d=>d.date>=today&&d.temp.length==24&&!d.temp.includes(null))}
@@ -371,7 +376,8 @@ async function load(name,keep){if(busy==name)return;busy=name;status();const c=p
   const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,wind_speed_10m,weather_code,cloud_cover&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&forecast_days=7&timezone=${encodeURIComponent(TZ)}`);
   if(!r.ok)throw r.status;const rec={t:Date.now(),j:await r.json()};store.set('veri:'+name,rec);if(name==city){busy='';show(rec,false,keep)}
 }catch{if(name==city){busy='';status(true)}}finally{if(busy==name)busy=''}}
-function status(fail){const t=stamp&&new Date(stamp).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}),old=Date.now()-stamp>36e5*3;
+const abroad=()=>new Date().toLocaleTimeString('tr-TR',{hour:'2-digit'})!=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',timeZone:TZ});
+function status(fail){const t=stamp&&new Date(stamp).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',timeZone:TZ})+(abroad()?' (Türkiye saati)':''),old=Date.now()-stamp>36e5*3;
   $('status').textContent=!ready?(fail?'Hava verisi alınamadı. İnternetini kontrol et.':'Hava verisi alınıyor…'):fail?`Bağlantı yok, son veri ${old?new Date(stamp).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+' ':''}${t}`:`Güncellendi ${t}`;
   $('retry').hidden=!fail}
 
@@ -397,7 +403,7 @@ function details(){$('info').hidden=!ready;if(!ready)return;const d=days[day],h=
 function strip(){$('days').replaceChildren(...(ready?days:[]).map((d,i)=>{const b=document.createElement('button');b.setAttribute('aria-pressed',i==day);
   for(const[t,x]of[['b',d.name],['span',COND[d.main][0]],['i',`${Math.round(d.max)}° / ${Math.round(d.min)}°`]]){const e=document.createElement(t);e.textContent=x;b.append(e)}
   b.onclick=()=>{stop();day=i;[...$('days').children].forEach((c,k)=>c.setAttribute('aria-pressed',k==i));select(i?12:nowParts().hour)};return b}))}
-function stop(){clearInterval(playing);playing=0;$('play').textContent='Günü oynat'}
+function stop(){clearInterval(playing);playing=0;$('play').textContent='Günü oynat';label()}
 $('range').addEventListener('input',e=>{stop();if(ready)select(+e.target.value)});
 $('play').onclick=()=>{if(playing)return stop();if(!ready)return;$('play').textContent='Durdur';select((hour+1)%24);playing=setInterval(()=>select((hour+1)%24),900)};
 $('now').onclick=()=>{stop();day=0;strip();select(nowParts().hour)};
@@ -427,7 +433,7 @@ const inApp=/Instagram|FBAN|FBAV|TikTok|musical_ly|BytedanceWebview/i.test(navig
 if(!standalone&&!store.get('ipucu')){if(inApp){$('howto').textContent='Ana ekranına eklemek için önce tarayıcıda aç: köşedeki ••• menüsünden “Tarayıcıda aç”ı seç.';$('add').hidden=true;hint(true)}else if(ios){$('howto').textContent='Uygulama gibi kullan: Safari\'de Paylaş düğmesine, sonra “Ana Ekrana Ekle”ye dokun.';$('add').hidden=true;hint(true)}
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;$('howto').textContent='Piksel Hava\'yı ana ekranına ekle.';$('add').hidden=false;hint(true)})}
 $('add').onclick=async()=>{if(!prompt)return;prompt.prompt();await prompt.userChoice;hint(false)};$('later').onclick=()=>{store.set('ipucu',1);hint(false)};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-stamp>9e5)load(city)});
+setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{tick();if(!document.hidden&&Date.now()-stamp>9e5)load(city)});
 addEventListener('online',()=>load(city,ready));addEventListener('resize',size);
 let last=0;function loop(ms){requestAnimationFrame(loop);if(ms-last<40)return;const dt=Math.min(.1,(ms-last)/1000);last=ms;
   cityT=Math.min(1,cityT+dt*1.6);ease(1-Math.exp(-dt*5));slots.forEach(o=>o.p=Math.min(1,o.p+dt*2.4));if(bgT<1){bgT=Math.min(1,bgT+dt*1.4);paintBg()}frame(ms/1000)}
