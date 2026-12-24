@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Piksel Hava</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Türkiye'nin 81 ili için piksel-art hava durumu. Ücretsiz, reklamsız, hesapsız.">
+<meta id="theme" name="theme-color" content="#eae4c0">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Piksel Hava">
+<meta property="og:title" content="Piksel Hava"><meta property="og:description" content="Şehrin piksel olsaydı?">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/180.png"><link rel="icon" href="icons/192.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main>
+<header><strong>Piksel Hava</strong><button id="open" class="line">Şehir seç</button></header>
+<section id="card">
+<canvas id="scene" width="240" height="240" role="img" aria-label="Şehir manzarası, piksel çizim"></canvas>
+<h1 id="name"></h1><p id="cond"></p><p id="hour"></p>
+<span class="t" style="left:8.8%">00</span><span class="t" style="left:30.3%">06</span><span class="t" style="left:51.8%">12</span><span class="t" style="left:73.3%">18</span>
+<input id="range" type="range" min="0" max="23" step="1" value="12" aria-label="Saat">
+</section>
+<section id="info" hidden>
+<p id="say"><b>Kedi diyor ki:</b> <span id="cat"></span></p>
+<dl><div><dt>Hissedilen</dt><dd id="feel"></dd></div><div><dt>Yağış</dt><dd id="pop"></dd></div><div><dt>Rüzgâr</dt><dd id="wind"></dd></div><div><dt>Nem</dt><dd id="hum"></dd></div></dl>
+<nav id="days" aria-label="Gün"></nav>
+<div class="row"><button id="play" class="line">Günü oynat</button><button id="now" class="line" hidden>Şimdiye dön</button></div>
+</section>
+<aside id="install" hidden><p id="howto"></p><button id="add" class="line">Ekle</button><button id="later">Kapat</button></aside>
+<footer><p id="scenenote" hidden></p><p><span id="status" role="status"></span> <button id="retry" class="line" hidden>Tekrar dene</button></p><p>Hava verisi: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0)</p></footer>
+</main>
+<dialog id="picker" aria-label="Şehir seç"><div>
+<header><h2>Şehir seç</h2><button id="close">Kapat</button></header>
+<input id="q" type="search" placeholder="Şehir ara" aria-label="Şehir ara" autocomplete="off">
+<button id="geo" class="line">Bana en yakın şehir</button>
+<div id="feat"><h3>Kendi manzarası olanlar</h3><div id="featured" class="grid"></div><h3>Diğer iller</h3></div>
+<div id="all" class="grid"></div><p id="none" hidden>Bu adla bir il bulunamadı.</p>
+</div></dialog>
+<script src="cities.js"></script><script src="app.js"></script>
+</body></html>
