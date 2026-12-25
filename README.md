@@ -18,7 +18,7 @@ Türkiye'nin 81 ili ve 973 ilçesi için piksel-art hava durumu. Ücretsiz, rekl
 
 ## Mac için canlı duvar kağıdı
 
-Penceresinden seçilen yerin canlı havası görünen piksel oda. Kurulum: https://cemilhansa.github.io/piksel-hava/masaustu/
+Penceresinden seçilen yerin canlı havası görünen dört piksel oda: sobalı oda, kahveci, yayla evi, gece treni. Kurulum: https://cemilhansa.github.io/piksel-hava/masaustu/
 
 ## Dosyalar
 
@@ -30,7 +30,7 @@ Penceresinden seçilen yerin canlı havası görünen piksel oda. Kurulum: https
 | `ilceler.js` | İlçelerin konumu, rakımı ve denize uzaklığı |
 | `sw.js` | İnternetsiz açılış |
 | `widget/` | Scriptable widget'ı ve kurulum sayfası. Manzaraları `index.html?widget=1` üzerinden çizdirir |
-| `masaustu/` | Canlı duvar kağıdı (`oda.html?yer=İstanbul/Kadıköy`) ve kurulum sayfası |
+| `masaustu/` | Canlı duvar kağıdı (`oda.html?oda=kafe&yer=İstanbul/Kadıköy`) ve kurulum sayfası. Her oda bir `tema-*.js` dosyası |
 | `tanitim/` | Reels çekmek için "Reels modu" olan tanıtım sayfası |
 
 ## Güncelleme
