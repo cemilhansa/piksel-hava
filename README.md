@@ -16,6 +16,10 @@ Türkiye'nin 81 ili ve 973 ilçesi için piksel-art hava durumu. Ücretsiz, rekl
 
 Ücretsiz Scriptable uygulamasıyla çalışır. Kurulum: https://cemilhansa.github.io/piksel-hava/widget/
 
+## Mac için canlı duvar kağıdı
+
+Penceresinden seçilen yerin canlı havası görünen piksel oda. Kurulum: https://cemilhansa.github.io/piksel-hava/masaustu/
+
 ## Dosyalar
 
 | Dosya | Ne işe yarar |
@@ -26,6 +30,7 @@ Türkiye'nin 81 ili ve 973 ilçesi için piksel-art hava durumu. Ücretsiz, rekl
 | `ilceler.js` | İlçelerin konumu, rakımı ve denize uzaklığı |
 | `sw.js` | İnternetsiz açılış |
 | `widget/` | Scriptable widget'ı ve kurulum sayfası. Manzaraları `index.html?widget=1` üzerinden çizdirir |
+| `masaustu/` | Canlı duvar kağıdı (`oda.html?yer=İstanbul/Kadıköy`) ve kurulum sayfası |
 | `tanitim/` | Reels çekmek için "Reels modu" olan tanıtım sayfası |
 
 ## Güncelleme

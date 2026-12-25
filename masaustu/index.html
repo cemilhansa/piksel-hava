@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Piksel Hava canlı duvar kağıdı</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mac için piksel oda: penceresinde senin ilçenin canlı havası, yanan soba ve gezen kedi.">
+<meta name="theme-color" content="#eae4c0">
+<link rel="icon" href="../icons/192.png"><link rel="stylesheet" href="../style.css?v=8">
+<style>
+main{align-items:stretch;max-width:820px;margin:auto;padding:20px 18px 48px;gap:20px}
+h1{font-size:32px;line-height:1.1;margin:0}h2{font-size:19px;margin:0 0 6px}p{margin:0}
+#on{width:100%;aspect-ratio:16/10;border:0;border-radius:16px;display:block;background:#17222b}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:20px}a{color:inherit}
+#q{width:100%;padding:12px 14px;font:inherit;font-size:17px;border:2px solid currentColor;border-radius:12px;background:#fff8e2;color:inherit}
+#sec{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#sec button{padding:9px 13px;border:2px solid currentColor;border-radius:10px;background:none;color:inherit;font:inherit}#sec button[aria-pressed=true]{background:#123b4a;color:#fff6da}
+#kopya{padding:14px 22px;font:inherit;font-size:18px;font-weight:600;background:#123b4a;color:#fff6da;border:0;border-radius:12px}
+#link{display:block;margin-top:10px;font-size:14px;overflow-wrap:anywhere;user-select:all}small{font-size:14px}
+</style></head><body><main>
+<h1>Masaüstünde yaşayan bir oda</h1>
+<p>Soba yanar, saat gerçek saati gösterir, kedi gezer. Pencereden seçtiğin yerin canlı havası görünür. Ücretsiz, Mac için.</p>
+<iframe id="on" title="Duvar kağıdı önizlemesi"></iframe>
+<ol>
+<li><h2>1. Yerini seç</h2><input id="q" type="search" placeholder="İl veya ilçe yaz" aria-label="İl veya ilçe" autocomplete="off"><div id="sec" role="group" aria-label="Sonuçlar"></div></li>
+<li><h2>2. Linki kopyala</h2><button id="kopya">Linki kopyala</button><code id="link"></code></li>
+<li><h2>3. Mac'e kur</h2><p>Mac App Store'dan ücretsiz <a href="https://apps.apple.com/app/plash/id1494023538">Plash</a> uygulamasını indir ve aç. Menü çubuğundaki Plash simgesine tıkla, yeni site ekle (<b>Add Website</b>), linki yapıştır. Oda masaüstünün arkasına yerleşir.</p></li>
+</ol>
+<p><small>Plash bağımsız bir uygulamadır, bizim değildir. Hava yarım saatte bir yenilenir. Hava verisi: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Konumlar: GeoNames, © OpenStreetMap katkıcıları.</small></p>
+<p><a href="../">Piksel Hava'ya dön</a></p>
+</main><script>
+const $=i=>document.getElementById(i),on=$('on');let yer='İstanbul',adres='',bekle;
+function sec(id){yer=id;adres=new URL('oda.html?yer='+encodeURIComponent(id),location.href).href;$('link').textContent=adres;if(on.src!=adres)on.src=adres;try{localStorage.setItem('piksel-oda-yer',id)}catch{}isaretle()}
+const isaretle=()=>document.querySelectorAll('#sec button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==yer));
+function ara(){const w=on.contentWindow?.document?.getElementById('uyg')?.contentWindow,q=$('q').value.trim();if(!q){$('sec').replaceChildren();return}if(!w?.pikselAra){clearTimeout(bekle);bekle=setTimeout(ara,200);return}
+  const l=w.pikselAra(q);$('sec').replaceChildren(...(l.length?l.map(a=>{const b=document.createElement('button');b.textContent=a.ad==a.il?a.ad:a.ad+', '+a.il;b.dataset.id=a.id;b.onclick=()=>sec(a.id);return b}):[Object.assign(document.createElement('span'),{textContent:'Bu adla bir il ya da ilçe bulunamadı.'})]));isaretle()}
+$('q').addEventListener('input',ara);
+$('kopya').onclick=async()=>{try{await navigator.clipboard.writeText(adres);$('kopya').textContent='Kopyalandı';setTimeout(()=>$('kopya').textContent='Linki kopyala',2500)}catch{getSelection().selectAllChildren($('link'));$('kopya').textContent='Aşağıdaki linki kopyala'}};
+let k;try{k=localStorage.getItem('piksel-oda-yer')}catch{}sec(k||'İstanbul');
+</script></body></html>

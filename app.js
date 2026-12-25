@@ -444,6 +444,10 @@ if(widget){
   const buyuk=document.createElement('canvas');buyuk.width=buyuk.height=W*3;const bx=buyuk.getContext('2d');bx.imageSmoothingEnabled=false;
   window.pikselAra=q=>bul(fold(q.replace(/[,/]/g,' ').replace(/\s+/g,' ').trim())).slice(0,8).map(([a])=>{const P=placeOf(a[0]);return{id:a[0],ad:P.name,il:P.il,lat:P.lat,lon:P.lon}});
   window.pikselYer=id=>{const P=placeOf(id);P.own?build(P.reg):build(id,makeScene(id,P.reg,P.elev,P.sea));ready=false;cityT=1;return{en:DW,boy:DH,rakam:Object.fromEntries([...'0123456789-'].map(k=>{const g=GL[k],o=[];for(let y=0;y<DH;y++)for(let x=0;x<DW;x++)if(g[y*DW+x]>=0){let n=1;while(x+n<DW&&g[y*DW+x+n]>=0)n++;o.push([x,y,n]);x+=n}return[k,o]}))}};
+  // masaustu/ için: pencereden görünen manzarayı canlı çizer
+  window.pikselGun=j=>parse(j)[0];
+  window.pikselHavasi=(h,c,rise,set)=>{ready=false;days=[{temp:Array(24).fill(0),cond:Array(24).fill(c),rise,set}];day=0;select(h,true)};
+  window.pikselCanli=t=>{frame(t);return $('scene')};
   window.pikselKare=(h,c)=>{ready=false;days=[{temp:Array(24).fill(0),cond:Array(24).fill(c),rise:7,set:19}];day=0;select(h,true);frame(3);bx.drawImage($('scene'),0,0,W*3,W*3);return{png:buyuk.toDataURL('image/png').split(',')[1],renk:pal.c.map(a=>'#'+[...a].map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''))}};
 }else{
 const saved=store.get('sehir');setCity(typeof saved=='string'&&placeOf(saved)?saved:'İstanbul',true);size();if(!still)requestAnimationFrame(loop);}
