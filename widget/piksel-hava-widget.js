@@ -2,6 +2,8 @@
 // Kurulum: https://cemilhansa.github.io/piksel-hava/widget/
 // Hava verisi: Open-Meteo (CC BY 4.0). Konumlar: GeoNames, © OpenStreetMap katkıcıları.
 const SITE = 'https://cemilhansa.github.io/piksel-hava/', TZ = 'Europe/Istanbul';
+// HAREKET: yağmur ve kar, özel yazı tipli bir sayaçla saniyede bir kıpırdar (deneme: widget/hareket/). DENE: havayı zorla, ör. 'rain'
+const HAREKET = false, DENE = '';
 const fm = FileManager.local(), KOK = fm.joinPath(fm.documentsDirectory(), 'piksel-hava');
 const yol = (...p) => p.reduce((a, b) => fm.joinPath(a, b), KOK);
 const oku = p => { if (!fm.fileExists(p)) return null; try { return JSON.parse(fm.readString(p)); } catch (e) { return null; } };
@@ -35,6 +37,7 @@ async function hava(yer) {
   const kod = al(H.weather_code), bulut = al(H.cloud_cover), n = simdi(new Date(k.t));
   const D = k.j.daily, y = i + 1;
   const yarin = D.weather_code && D.time[y] ? { c: wmo(D.weather_code[y], 0), max: Math.round(D.temperature_2m_max[y]), min: Math.round(D.temperature_2m_min[y]) } : null;
+  if (DENE) kod.fill({ rain: 63, snow: 73 }[DENE]);
   return { yarin, dk: +s.dk, gun: +s.tarih.slice(8), saat: s.saat, t: al(H.temperature_2m), his: al(H.apparent_temperature), c: kod.map((c, q) => wmo(c, bulut[q])), rise: z(k.j.daily.sunrise[i]), set: z(k.j.daily.sunset[i]), an: `${iki(n.saat)}:${n.dk}`, eski: Date.now() - k.t > 3 * 36e5 };
 }
 function kedi(d) {
@@ -107,7 +110,8 @@ function saatler(g, d, r, x, y, w, adet) {
   }
 }
 function resim(yer, m, d, boyut) {
-  const v = vakit(d, d.saat), c = d.c[d.saat], ad = `${v}-${c}`, r = m.renk[ad], img = fm.readImage(yol(klasor(yer.id), ad + '.png'));
+  // yağmur hareketliyse arkaya damlasız kapalı hava çizilir
+  const v = vakit(d, d.saat), c = d.c[d.saat], ad = `${v}-${HAREKET && islak(c) ? 'cloudy' : c}`, r = m.renk[ad], img = fm.readImage(yol(klasor(yer.id), ad + '.png'));
   const W = boyut == 'medium' ? 1536 : 720, H = boyut == 'large' ? 756 : 720, g = new DrawContext();
   g.size = new Size(W, H); g.opaque = true; g.respectScreenScale = false;
   g.setFillColor(new Color(r[0])); g.fillRect(new Rect(0, 0, W, H)); g.drawImageInRect(img, new Rect(0, 0, 720, 720));
@@ -131,6 +135,19 @@ function resim(yer, m, d, boyut) {
   return g.getImage();
 }
 
+/* ---------- hareketli yağış ---------- */
+// Ekran boyuna göre küçük widget'ın kenarı ve büyük widget'ın eni (punto)
+const EKRAN = { 956: [170, 364], 932: [170, 364], 926: [170, 364], 896: [169, 360], 874: [162, 344], 852: [158, 338], 844: [158, 338], 812: [155, 329], 736: [159, 348], 667: [148, 321], 568: [141, 292] };
+function yagis(w, c, boyut) {
+  if (!islak(c) && c != 'snow') return;
+  const e = Device.screenSize(), a = EKRAN[Math.max(e.width, e.height)] || [155, 329], k = boyut == 'large' ? a[1] : a[0];
+  w.setPadding(0, 0, 0, 0);
+  const s = w.addStack(); s.layoutHorizontally(); s.size = new Size(boyut == 'medium' ? 0 : k, k);
+  // sayaç her saniye ilerler; yazı tipi yalnız son rakamı, onu da bir yağış karesi olarak gösterir
+  const t = s.addDate(new Date(Date.now() - 6e4)); t.applyTimerStyle(); t.font = new Font(c == 'snow' ? 'PikselKar' : 'PikselYagmur', Math.floor(k * .96));
+  t.textColor = new Color('#ffffff', c == 'drizzle' ? .45 : .65); t.lineLimit = 1; t.minimumScaleFactor = .5; t.leftAlignText(); if (boyut == 'medium') s.addSpacer();
+}
+
 /* ---------- widget ---------- */
 function mesaj(t) { const w = new ListWidget(); w.backgroundColor = new Color('#123b4a'); w.url = SITE; w.refreshAfterDate = new Date(Date.now() + 15 * 6e4); const x = w.addText(t); x.textColor = new Color('#fff6da'); x.font = Font.mediumSystemFont(14); return w; }
 async function kur(boyut, param) {
@@ -146,7 +163,7 @@ async function kur(boyut, param) {
     else w.addText(boyut == 'accessoryInline' ? `${yer.ad} ${t} ${durum}` : t).font = Font.boldSystemFont(16);
     return w;
   }
-  w.backgroundImage = resim(yer, m, d, boyut); w.addSpacer(); return w;
+  w.backgroundImage = resim(yer, m, d, boyut); if (HAREKET) yagis(w, d.c[d.saat], boyut); w.addSpacer(); return w;
 }
 
 /* ---------- uygulama içinde: yer ekleme ---------- */

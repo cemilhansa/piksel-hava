@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Hareketli yağmur denemesi</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Piksel Hava'yı iPhone ana ekranına widget olarak ekle.">
+<meta name="theme-color" content="#eae4c0">
+<link rel="icon" href="../../icons/192.png"><link rel="stylesheet" href="../../style.css">
+<style>
+main{align-items:stretch;max-width:600px;margin:auto;padding:16px 18px 40px;gap:18px}
+h1{font-size:30px;line-height:1.1;margin:0}h2{font-size:19px;margin:0 0 4px}p{margin:0}
+img{width:100%;height:auto;border-radius:26px;display:block}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:18px}
+#kopya{width:100%;margin-top:10px;padding:14px;font-size:18px;font-weight:600;background:var(--ink,#123b4a);color:#fff6da;border:0;border-radius:12px}
+#kopya:disabled{opacity:.6}#kod{width:100%;height:160px;margin-top:10px;font:12px/1.4 monospace}
+a{color:inherit}small{font-size:14px}
+.dugme{display:block;text-align:center;margin-top:10px;padding:14px;font-size:18px;font-weight:600;border:2px solid var(--ink,#123b4a);border-radius:12px;text-decoration:none}
+</style></head><body><main>
+<h1>Widget'ta yağmur yağsın</h1>
+<p>Bu bir deneme. Çalışan widget'ına dokunmaz, yanına ikinci bir widget ekler. Hava nasıl olursa olsun yağmur yağar, böylece hemen görebilirsin.</p>
+<ol>
+<li><h2>1. Yağmuru indir</h2><p>Bu sayfayı <b>Safari</b>'de aç, düğmeye dokun, <b>İndir</b> ya da <b>İzin Ver</b> de. Dosya indirilenlere düşerse oradan dosyaya bir kez dokun.</p><a class="dugme" href="piksel-hava.mobileconfig" download="piksel-hava.mobileconfig">Yağmuru indir</a></li>
+<li><h2>2. Yükle</h2><p><b>Ayarlar</b>'ı aç, en üstteki <b>Profil İndirildi</b>'ye dokun, <b>Yükle</b> de. Orada yoksa Genel, <b>VPN ve Aygıt Yönetimi</b>'ne bak. İmzasız olduğu için kırmızı "Doğrulanmadı" yazar. İçinde yalnızca iki yazı tipi vardır, aynı yerden kaldırabilirsin.</p></li>
+<li><h2>3. Kodu kopyala</h2><button id="kopya" disabled>Kod yükleniyor…</button><p id="durum" role="status"></p><textarea id="kod" readonly hidden aria-label="Widget kodu"></textarea></li>
+<li><h2>4. Yeni betik aç</h2><p>Scriptable'da <b>+</b>'ya dokun, yapıştır, adını <b>Yağmur Deneme</b> yap. Eski Piksel Hava betiğini değiştirme.</p></li>
+<li><h2>5. Widget'ı ekle</h2><p>Ana ekrana orta boy bir Scriptable widget'ı daha ekle, <b>Script</b> alanında Yağmur Deneme'yi seç.</p></li>
+</ol>
+<p><small>Yağmur saniyede yaklaşık bir kez kıpırdar. Apple bu yöntemi resmî olarak desteklemez, bir iOS güncellemesiyle durabilir. Yağmur yerine rakam görürsen yazı tipi widget'a ulaşmamış demektir.</small></p>
+<p><a href="../">Widget sayfasına dön</a></p>
+</main><script>
+const b=document.getElementById('kopya'),k=document.getElementById('kod'),d=document.getElementById('durum');
+fetch('../piksel-hava-widget.js',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{k.value=t.replace("HAREKET = false, DENE = ''","HAREKET = true, DENE = 'rain'");b.disabled=false;b.textContent='Kodu kopyala'}).catch(()=>{b.textContent='Kod yüklenemedi';d.textContent='İnternetini kontrol edip sayfayı yenile.'});
+b.onclick=async()=>{try{await navigator.clipboard.writeText(k.value);b.textContent='Kopyalandı';d.textContent='';setTimeout(()=>b.textContent='Kodu kopyala',2500)}catch(e){k.hidden=false;k.focus();k.select();d.textContent='Otomatik kopyalanamadı. Aşağıdaki kodun tamamını seçip kopyala.'}};
+</script></body></html>

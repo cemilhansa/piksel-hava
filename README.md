@@ -26,6 +26,7 @@ Türkiye'nin 81 ili ve 973 ilçesi için piksel-art hava durumu. Ücretsiz, rekl
 | `ilceler.js` | İlçelerin konumu, rakımı ve denize uzaklığı |
 | `sw.js` | İnternetsiz açılış |
 | `widget/` | Scriptable widget'ı ve kurulum sayfası. Manzaraları `index.html?widget=1` üzerinden çizdirir |
+| `widget/hareket/` | Deneme: yağmur ve kar kareleri olan yazı tipleriyle saniyede bir kıpırdayan yağış |
 | `tanitim/` | Reels çekmek için "Reels modu" olan tanıtım sayfası |
 
 ## Güncelleme
