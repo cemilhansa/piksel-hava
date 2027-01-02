@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Denize Sıfır: Assos</title>
+<meta name="claude:search" content="Karavanla Assos sahil yolundan bir koya gidip kamp kurulan kısa, sakin piksel oyun. Oyuncu yolda durur, tenteyi açar, ateş yakıp besler, çay demler, yemek pişirir, gece misafirini bekler ve sabah defterine damga alır. Cozy kamp oyunu, karavan oyunu, camping game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141a3c">
+<meta name="description" content="Karavanla Assos'ta denize sıfır bir koyda, birkaç dakikalık küçük bir kamp.">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<h1 class="gizli">Denize Sıfır: Assos</h1>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><p id="yer"></p><button id="ses" type="button" aria-pressed="true">Ses açık</button></header>
+<main id="panel">
+<p id="msg" aria-live="polite"></p>
+<div id="bar" hidden><div class="ust"><span id="barAd"></span><b id="barDurum"></b></div><div class="yol"><i id="bolge"></i><u id="dolu"></u><s id="imlec"></s></div></div>
+<div id="odunlar" role="group" aria-label="Odun" hidden></div>
+<div id="dug"></div>
+</main>
+<section id="defter" hidden aria-labelledby="dbas"><div class="sayfa">
+<div class="bas"><h2 id="dbas" tabindex="-1">Assos gecesi</h2><canvas id="damga" width="64" height="64" aria-label="Assos damgası"></canvas></div>
+<canvas id="foto" role="img" aria-label="Kamptan bir kare"></canvas>
+<ul id="notlar"></ul>
+<p id="kalan"></p>
+<button id="tekrar" type="button" class="bir">Yeniden yola çık</button>
+</div></section>
+<noscript>Bu oyun için JavaScript gerekli.</noscript>
+<script src="cizim.js?v=1"></script>
+<script src="ses.js?v=1"></script>
+<script src="oyun.js?v=1"></script>
+</body>
+</html>

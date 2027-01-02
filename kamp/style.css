@@ -1,0 +1,31 @@
+@font-face{font-family:"Instrument Sans";src:url(../fonts/latin-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Instrument Sans";src:url(../fonts/latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{color-scheme:dark;background:#141a3c;color:#fff3da;font:500 17px/1.35 "Instrument Sans","Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#c{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
+header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 0;pointer-events:none}
+#yer{margin:0;font-weight:700;text-shadow:0 2px 0 #0b1030aa}
+#ses{pointer-events:auto;min-height:44px;padding:0 12px;border:0;background:#0b1030b8;color:#fff3da;font:inherit;font-size:14px;cursor:pointer}
+#panel{position:fixed;inset:auto 0 0;max-width:520px;margin:auto;padding:0 14px calc(14px + env(safe-area-inset-bottom));display:grid;gap:8px}
+#msg{margin:0;padding:10px 14px;background:#0b1030d9;text-wrap:pretty}#msg:empty{display:none}
+#dug,#odunlar{display:flex;gap:10px}
+#dug button,#odunlar button,.bir{flex:1;min-height:54px;padding:8px 10px;border:0;border-radius:0;background:#f6ead0;color:#1c2148;box-shadow:inset 0 -5px 0 #cdb88f;font:700 17px/1.15 "Instrument Sans","Helvetica Neue",Arial,sans-serif;cursor:pointer;touch-action:none}
+#dug button.ana,.bir{background:#d1573c;color:#fff;box-shadow:inset 0 -5px 0 #973523}
+button:active{transform:translateY(2px)}button[aria-pressed=true]:not(#ses){background:#ffd27a;box-shadow:inset 0 -5px 0 #c98f3f}
+button:disabled{opacity:.5;cursor:default;transform:none}
+button:focus-visible{outline:3px solid #8fd6e6;outline-offset:2px}
+#dug button.bas{position:relative;overflow:hidden;isolation:isolate}#dug button.bas::before{content:"";position:absolute;inset:0;background:#8f3020;transform-origin:left;transform:scaleX(var(--k,0));z-index:-1}
+#odunlar button{display:grid;justify-items:center;gap:3px;font-size:15px;min-height:56px}#odunlar canvas{width:54px;height:18px;image-rendering:pixelated}
+#bar{background:#0b1030d9;padding:7px 14px 10px}.ust{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:4px}
+.yol{position:relative;height:14px;background:#2b3263}.yol>*{position:absolute;top:0;bottom:0;left:0}
+#dolu{width:100%;background:var(--r,#ef8a3c);transform-origin:left;transform:scaleX(0)}#bolge{background:#7fc08a;z-index:1;top:-4px;bottom:-4px;opacity:.55}#imlec{width:4px;margin-left:-2px;top:-5px;bottom:-5px;background:#fff;z-index:2}
+#defter{position:fixed;inset:0;overflow:auto;background:#0b1030b3;display:grid;padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom))}
+.sayfa{margin:auto;width:100%;max-width:400px;background:#f8efd9;color:#2a2744;padding:18px 18px 20px;box-shadow:0 8px 0 #0b1030}
+.bas{display:flex;justify-content:space-between;align-items:center}.bas h2{margin:0;font-size:30px;line-height:1.05;outline:0}#damga{width:80px;height:80px;image-rendering:pixelated;transform:rotate(-7deg)}
+#foto{display:block;width:100%;image-rendering:pixelated;margin:10px 0 14px;border:6px solid #fff}
+#notlar{margin:0;padding:0;list-style:none}#notlar li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:2px dotted #cdb88f}#notlar b{text-align:right}
+#kalan{margin:12px 0 16px}.bir{width:100%}
+@media(max-height:560px) and (orientation:landscape){#panel{margin:0 0 0 auto;width:46%;padding-right:calc(14px + env(safe-area-inset-right))}}
+@media(max-height:560px){#panel{gap:6px}#msg{padding:6px 12px;font-size:15px}#dug button{min-height:46px}#odunlar button{min-height:46px}#odunlar canvas{display:none}}

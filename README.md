@@ -27,6 +27,7 @@ Türkiye'nin 81 ili ve 973 ilçesi için piksel-art hava durumu. Ücretsiz, rekl
 | `sw.js` | İnternetsiz açılış |
 | `widget/` | Scriptable widget'ı ve kurulum sayfası. Manzaraları `index.html?widget=1` üzerinden çizdirir |
 | `widget/hareket/` | Deneme: yağmur ve kar kareleri olan yazı tipleriyle saniyede bir kıpırdayan yağış |
+| `kamp/` | Deneme: "Denize Sıfır", karavanla Assos'ta kamp oyunu. `oyun.js` akış, `cizim.js` çizimler, `ses.js` sesler |
 | `tanitim/` | Reels çekmek için "Reels modu" olan tanıtım sayfası |
 
 ## Güncelleme
